@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>❤️ Mariam</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(135deg, #ff9acb, #ff4d94);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* login */
+#login {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: radial-gradient(circle,#1a1a1a,#000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+}
+
+input {
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  text-align:center;
+}
+
+button {
+  margin-top:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:red;
+  color:white;
+}
+
+/* hearts small */
+.heart {
+  position:fixed;
+  top:-10px;
+  color:red;
+  font-size:18px;
+  animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+  0% {transform:translateY(0); opacity:1;}
+  100% {transform:translateY(100vh); opacity:0;}
+}
+
+/* big hearts */
+.big-heart {
+  position:fixed;
+  top:-50px;
+  font-size:40px;
+  animation: fallBig 8s linear infinite;
+  opacity:0.6;
+}
+
+@keyframes fallBig {
+  0% {transform:translateY(0);}
+  100% {transform:translateY(120vh);}
+}
+
+/* stars */
+.star {
+  position:fixed;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:0.6;
+}
+
+/* content */
+.container {
+  display:none;
+  padding:20px;
+  text-align:center;
+}
+
+/* name */
+.name-ar {
+  font-family:'Amiri', serif;
+  font-size:42px;
+}
+
+.name-en {
+  font-family:'Dancing Script', cursive;
+  font-size:32px;
+}
+
+/* msg */
+.msg {
+  margin-top:20px;
+  padding:20px;
+  line-height:2;
+  font-size:26px;
+  background:rgba(255,255,255,0.08);
+  border-radius:15px;
+  display:none;
+}
+
+/* pulse heart */
+.pulse-heart {
+  display:inline-block;
+  animation:pulse 1s infinite;
+  color:red;
+}
+
+@keyframes pulse {
+  0% {transform:scale(1);}
+  50% {transform:scale(1.4);}
+  100% {transform:scale(1);}
+}
+
+/* gallery */
+.gallery {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+}
+
+.card {
+  position:relative;
+}
+
+.card img {
+  width:140px;
+  height:140px;
+  border-radius:15px;
+  filter:blur(4px);
+}
+
+.card button {
+  position:absolute;
+  top:40%;
+  left:40%;
+  background:none;
+  border:none;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* viewer */
+#viewer {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+#viewer img {
+  max-width:90%;
+  max-height:90%;
+  border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- الصوت -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/16/audio_2b9f1b6b4f.mp3">
+</audio>
+
+<!-- login -->
+<div id="login">
+  <h2>ادخل الباسورد 🔐</h2>
+  <input type="password" id="pass">
+  <button onclick="check()">دخول ❤️</button>
+</div>
+
+<!-- content -->
+<div class="container" id="content">
+
+  <!-- youtube -->
+  <iframe width="100%" height="250"
+  src="https://www.youtube.com/embed/Qdj_0hJLoXo"
+  allowfullscreen></iframe>
+
+  <!-- name -->
+  <div class="name-ar">مريم</div>
+  <div class="name-en">Mariam</div>
+
+  <!-- images -->
+  <div class="gallery">
+
+    <div class="card">
+      <img src="https://i.supaimg.com/d9dda781-ff0f-4777-a087-cd2dec0b4b9c/203fee26-2059-4196-ac47-be47433c89ee.jpg">
+      <button onclick="openImg(this)">❤️</button>
+    </div>
+
+    <div class="card">
+      <img src="https://i.supaimg.com/d9dda781-ff0f-4777-a087-cd2dec0b4b9c/021322b3-3ee3-4043-b2ac-f50035865f79.jpg">
+      <button onclick="openImg(this)">❤️</button>
+    </div>
+
+    <div class="card">
+      <img src="https://i.supaimg.com/d9dda781-ff0f-4777-a087-cd2dec0b4b9c/571a34d8-3bbd-4d48-b9b4-d0f6cd55f824.webp">
+      <button onclick="openImg(this)">❤️</button>
+    </div>
+
+    <div class="card">
+      <img src="https://i.supaimg.com/d9dda781-ff0f-4777-a087-cd2dec0b4b9c/99b2061d-2827-4d7d-85c1-9be1491a9ab3.jpg">
+      <button onclick="openImg(this)">❤️</button>
+    </div>
+
+    <div class="card">
+      <img src="https://i.supaimg.com/d9dda781-ff0f-4777-a087-cd2dec0b4b9c/eb63c354-a6a4-4622-bb7b-621bf850f186.jpg">
+      <button onclick="openImg(this)">❤️</button>
+    </div>
+
+  </div>
+
+  <button onclick="openMsg()">افتح الرسالة ❤️</button>
+
+  <div class="msg" id="msg"></div>
+
+</div>
+
+<!-- viewer -->
+<div id="viewer" onclick="closeImg()">
+  <img id="bigImg">
+</div>
+
+<script>
+
+/* رسالة */
+let fullText = `محدش يعرف اللي بينا 💫 ومحدش يعرف إحنا غاليين عند بعض قد إيه 🥹❤️
+ولا يعرف إحنا بنسامح بعض وبنرجع أحسن من الأول مليون مرة 🔁💗
+ولا يعرف قد إيه بنعافر عشان نفضل مع بعض مهما حصل 💪💞
+كلهم مستغربين من حبي ليكي 😌
+بحبك لآخر عمري 🥹 <span class="pulse-heart">❤️</span>`;
+
+function typeWriter(i=0){
+  if(i < fullText.length){
+    document.getElementById("msg").innerHTML += fullText.charAt(i);
+    setTimeout(()=>typeWriter(i+1),25);
+  }
+}
+
+function openMsg(){
+  document.getElementById("msg").style.display="block";
+  document.getElementById("msg").innerHTML="";
+  typeWriter();
+}
+
+/* login */
+function check(){
+  let p=document.getElementById("pass").value;
+  if(p==="31/12/2025"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("content").style.display="block";
+    document.getElementById("bgMusic").play();
+  } else {
+    alert("الباسورد غلط 😅");
+  }
+}
+
+/* hearts */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},250);
+
+/* big hearts */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="big-heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},500);
+
+/* stars */
+for(let i=0;i<80;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.top=Math.random()*100+"vh";
+  s.style.left=Math.random()*100+"vw";
+  document.body.appendChild(s);
+}
+
+/* images */
+function openImg(btn){
+  let img=btn.parentElement.querySelector("img").src;
+  document.getElementById("bigImg").src=img;
+  document.getElementById("viewer").style.display="flex";
+}
+
+function closeImg(){
+  document.getElementById("viewer").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
